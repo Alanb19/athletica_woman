@@ -1,0 +1,102 @@
+mutation CreateDemoData @transaction @auth(level: USER, insecureReason: "This operation is for seeding data and should only be run by authenticated users with appropriate permissions.") {
+  user_insertMany(data: [
+    {
+      id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      displayName: "Alice Smith",
+      email: "alice.smith@example.com",
+      createdAt: "2024-01-01T08:00:00Z",
+      bio: "Fitness enthusiast and personal trainer.",
+      fitnessGoals: "Increase strength and endurance."
+    },
+    {
+      id: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+      displayName: "Bob Johnson",
+      email: "bob.j@example.com",
+      createdAt: "2024-01-02T09:00:00Z",
+      bio: "Loves weightlifting and healthy eating.",
+      fitnessGoals: "Build muscle and improve flexibility."
+    }
+  ])
+  exercise_insertMany(data: [
+    {
+      id: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+      name: "Squat",
+      muscleGroup: "Legs",
+      createdAt: "2024-01-03T10:00:00Z",
+      description: "A full-body exercise that trains primarily the muscles of the thighs, hips, and buttocks.",
+      instructions: "Stand with feet shoulder-width apart, lower hips as if sitting in a chair, keep chest up.",
+      videoUrl: "https://example.com/squat_video"
+    },
+    {
+      id: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+      name: "Bench Press",
+      muscleGroup: "Chest",
+      createdAt: "2024-01-04T11:00:00Z",
+      description: "A strength training exercise where the trainee presses a weight upwards while lying on a horizontal bench.",
+      instructions: "Lie on bench, grip bar slightly wider than shoulder-width, lower to chest, press up.",
+      videoUrl: "https://example.com/bench_press_video"
+    }
+  ])
+  workoutRoutine_insertMany(data: [
+    {
+      id: "e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55",
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      name: "Morning Blast",
+      isPublic: true,
+      createdAt: "2024-01-05T12:00:00Z",
+      updatedAt: "2024-01-05T12:00:00Z",
+      description: "A quick routine to get you energized for the day."
+    },
+    {
+      id: "f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66",
+      userId: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+      name: "Evening Strength",
+      isPublic: false,
+      createdAt: "2024-01-06T13:00:00Z",
+      updatedAt: "2024-01-06T13:00:00Z",
+      description: "Focus on building upper body strength."
+    }
+  ])
+  routineExercise_insertMany(data: [
+    {
+      workoutRoutineId: "e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55",
+      exerciseId: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+      sets: 3,
+      reps: 10,
+      order: 1,
+      notes: "Warm-up set first.",
+      restTimeSeconds: 60
+    },
+    {
+      workoutRoutineId: "f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66",
+      exerciseId: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+      sets: 4,
+      reps: 8,
+      order: 1,
+      notes: "Focus on controlled movement.",
+      restTimeSeconds: 90
+    }
+  ])
+  workoutLog_insertMany(data: [
+    {
+      id: "g0eebc99-9c0b-4ef8-bb6d-6bb9bd380a77",
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      workoutRoutineId: "e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55",
+      logDate: "2024-01-07",
+      createdAt: "2024-01-07T14:00:00Z",
+      durationMinutes: 30,
+      notes: "Feeling good after the morning blast!"
+    }
+  ])
+  exercisePerformance_insertMany(data: [
+    {
+      workoutLogId: "g0eebc99-9c0b-4ef8-bb6d-6bb9bd380a77",
+      exerciseId: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+      weightKg: 50.0,
+      reps: 10,
+      sets: 3,
+      durationSeconds: 180,
+      notes: "Managed to increase weight slightly."
+    }
+  ])
+}

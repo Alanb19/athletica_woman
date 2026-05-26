@@ -1,0 +1,55 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  email: String
+  photoUrl: String
+  fitnessGoals: String
+  bio: String
+}
+
+type Exercise @table {
+  name: String!
+  muscleGroup: String!
+  createdAt: Timestamp!
+  description: String
+  instructions: String
+  videoUrl: String
+}
+
+type WorkoutRoutine @table {
+  user: User!
+  name: String!
+  isPublic: Boolean!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  description: String
+}
+
+type RoutineExercise @table {
+  workoutRoutine: WorkoutRoutine!
+  exercise: Exercise!
+  sets: Int!
+  reps: Int!
+  order: Int!
+  notes: String
+  restTimeSeconds: Int
+}
+
+type WorkoutLog @table {
+  user: User!
+  workoutRoutine: WorkoutRoutine
+  logDate: Date!
+  createdAt: Timestamp!
+  durationMinutes: Int
+  notes: String
+}
+
+type ExercisePerformance @table {
+  workoutLog: WorkoutLog!
+  exercise: Exercise!
+  weightKg: Float!
+  reps: Int!
+  sets: Int!
+  durationSeconds: Int
+  notes: String
+}
